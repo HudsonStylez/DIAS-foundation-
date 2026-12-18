@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "builds": [
+    {
+      "target": "start",
+      "uses": { "static": true }
+    },
+    {
+      "target": "preview",
+      "uses": { "static": true }
+    }
+  ],
+  "rewrites": [
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/api/*", "destination": "/api/$1" }
+  ],
+  "pages": {
+    "root": "/"
+  }
+}
