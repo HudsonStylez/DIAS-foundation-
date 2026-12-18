@@ -17,6 +17,7 @@ import { useState } from 'react';
 import { useStudy } from '../context/StudyContext';
 import {
   FOUNDER_EXHIBITS,
+  FOUNDER_FULL_MESSAGE,
   FOUNDER_MESSAGE_QUOTE,
   SAFETY_PRINCIPLES,
 } from '../data/curriculum';
@@ -30,6 +31,7 @@ export function AboutFounderPage() {
   const { siteSettings, founderGallery, courses, navigate } = useStudy();
   const [category, setCategory] = useState<AboutCategory>('all');
   const [showFullBio, setShowFullBio] = useState(false);
+  const [showFullMessage, setShowFullMessage] = useState(false);
   const [expandedPrinciples, setExpandedPrinciples] = useState<
     Record<string, boolean>
   >({});
@@ -134,6 +136,30 @@ export function AboutFounderPage() {
                       }`}
                     />
                   </button>
+
+                  <button
+                    type="button"
+                    aria-expanded={showFullMessage}
+                    onClick={() => setShowFullMessage((prev) => !prev)}
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 dark:text-[#C9A84C] hover:underline"
+                  >
+                    <span>
+                      {showFullMessage
+                        ? 'Hide full founder message'
+                        : "Read the Founder's Full Message"}
+                    </span>
+                    <ChevronDown
+                      className={`h-3.5 w-3.5 transition-transform ${
+                        showFullMessage ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+
+                  {showFullMessage && (
+                    <div className="mt-3 rounded-xl border border-[#C9A84C]/35 bg-amber-500/8 dark:bg-[#C9A84C]/10 p-4 text-sm leading-relaxed text-slate-800 dark:text-[#E8ECF3] whitespace-pre-line font-serif-display">
+                      {FOUNDER_FULL_MESSAGE}
+                    </div>
+                  )}
                 </div>
               </div>
 
