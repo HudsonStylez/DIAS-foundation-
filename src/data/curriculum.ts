@@ -51,7 +51,43 @@ export const PROMOTION_FLIER_URL =
   '/assets/aistudio/IMG-20261212-WA0023_f3b1ac3f.jpg';
 
 export const FOUNDER_MESSAGE_QUOTE =
-  "In my 60 plus years on this earth, I've learned that it's never too late to learn, to grow, to reinvent yourself, and to pursue excellence. Knowledge has no age limit, and opportunity is still knocking for those who are willing to answer.";
+  "I have always believed that the financial circumstances into which a person is born should never determine the magnitude of what that person can become. Somewhere in this world, there is a young man or woman possessing extraordinary intellectual ability, ambition, and determination, yet lacking the financial resources to pursue a university education. It is for such individuals that I have envisioned the Douglas Institute for Advanced Studies (DIAS).";
+
+export const FOUNDER_FULL_MESSAGE = `A Dream Greater Than Myself
+
+A Personal Message from the Founder of Douglas Institute for Advanced Studies (DIAS)
+
+Theodore “Teddy” Douglas, Jr.
+
+I have always believed that the financial circumstances into which a person is born should never determine the magnitude of what that person can become. Somewhere in this world, there is a young man or woman possessing extraordinary intellectual ability, ambition, and determination, yet lacking the financial resources to pursue a university education. It is for such individuals that I have envisioned the Douglas Institute for Advanced Studies (DIAS).
+
+My dream is to make quality academic instruction accessible to individuals who desire to change the course of their lives but cannot afford the traditional cost of higher education. I do not believe that academic excellence should be a privilege reserved exclusively for those who possess financial wealth. The inability to afford a university education should never be mistaken for the inability to master university-level subject matter.
+
+As a man of faith, a father, an entrepreneur, and a lifelong student of leadership, I understand the importance of perseverance, sacrifice, discipline, and personal responsibility. My own journey through life has strengthened my conviction that our greatest accomplishments are not necessarily measured by what we acquire for ourselves, but by what we make possible for others.
+
+I am committed to building an institution whose character reflects the principles by which I endeavor to live: integrity, compassion, intellectual excellence, accountability, and service to humanity. Although DIAS is an independent, non-accredited educational institution, my commitment is to develop academically rigorous, affordable, and meaningful programs that equip students with practical knowledge and professional competencies.
+
+I want every student who chooses DIAS to understand that they are not alone. We are committed to standing with you throughout your educational journey, encouraging your development, challenging your intellectual abilities, and helping you discover the possibilities that education can bring to your life.
+
+At this stage of my life, I am increasingly concerned with the legacy I will leave behind. I want that legacy to be reflected in the lives of individuals who were given an opportunity they might otherwise never have received. If our work enables someone to establish a business, advance professionally, provide for their family, or positively transform their community, then our efforts will have served a meaningful purpose.
+
+My vision for DIAS extends beyond geographical boundaries, economic circumstances, and social barriers. I want to reach those who have been overlooked, those who have been discouraged, and those who still possess the courage to dream.
+
+The Holy Scriptures remind us:
+
+“As we have therefore opportunity, let us do good unto all men, especially unto them who are of the household of faith.”
+
+— Galatians 6:10 (KJV)
+
+This is more than an educational endeavor for me. It is a personal commitment to humanity and an expression of my faith in God.
+
+Your financial circumstances may have influenced your past, but they need not determine your future. At DIAS, we want to help you write the next chapter of your life.
+
+With faith, purpose, and commitment,
+
+Theodore “Teddy” Douglas, Jr.
+Founder
+Douglas Institute for Advanced Studies (DIAS)`;
 
 export const FLIER_PILLARS = [
   {
@@ -140,10 +176,10 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   backgroundUrl: '',
   backgroundMediaId: '',
   backgroundOverlayOpacity: 0.78,
-  founderName: 'Theodore Douglas Jr.',
+  founderName: 'Theodore “Teddy” Douglas, Jr.',
   founderTitle: 'Founder · Douglas Institute for Advanced Studies (DIAS Foundation)',
   founderBio:
-    "In my 60 plus years on this earth, I've learned that it's never too late to learn, to grow, to reinvent yourself, and to pursue excellence. Knowledge has no age limit, and opportunity is still knocking for those who are willing to answer.\n\nFounded in collaboration with international bodies and sponsored by international companies, the Douglas Institute for Advanced Studies (DIAS) pairs university-level systems discipline with 100% online flexibility and affordable access for every achiever.",
+    "I have always believed that the financial circumstances into which a person is born should never determine the magnitude of what that person can become. My dream is to make quality academic instruction accessible to individuals who desire to change the course of their lives but cannot afford the traditional cost of higher education. The inability to afford a university education should never be mistaken for the inability to master university-level subject matter. As a man of faith, a father, an entrepreneur, and a lifelong student of leadership, I understand the importance of perseverance, sacrifice, discipline, and personal responsibility. My own journey has strengthened my conviction that our greatest accomplishments are measured not by what we acquire for ourselves, but by what we make possible for others. I am committed to building an institution reflecting integrity, compassion, intellectual excellence, accountability, and service to humanity. DIAS develops academically rigorous, affordable, and meaningful programs that equip students with practical knowledge and professional competencies. We want every student to understand they are not alone—we stand with you throughout your educational journey, encouraging your development and helping you discover the possibilities education can bring. At this stage of my life, I am concerned with the legacy I will leave behind: lives of individuals given an opportunity they might otherwise never have received. My vision for DIAS extends beyond geographical boundaries, economic circumstances, and social barriers—to reach those overlooked, discouraged, and those who still possess the courage to dream. As Galatians 6:10 (KJV) reminds us: 'As we have therefore opportunity, let us do good unto all men, especially unto them who are of the household of faith.' This is more than an educational endeavor; it is a personal commitment to humanity and an expression of my faith in God. Your financial circumstances may have influenced your past, but they need not determine your future. At DIAS, we want to help you write the next chapter of your life.",
   founderGalleryMode: 'cascade',
   tuitionTiers: [
     {
