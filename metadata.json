@@ -1,0 +1,6 @@
+{
+  "name": "DIAS Foundation — Douglas Institute of Advanced Studies | Cybersecurity Portal",
+  "description": "DIAS Foundation (Douglas Institute of Advanced Studies) — Foundational cybersecurity education portal covering CS101–CS106, MWF independent study tracker, searchable resource library, and guided community onboarding.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

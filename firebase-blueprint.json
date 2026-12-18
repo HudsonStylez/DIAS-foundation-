@@ -1,0 +1,522 @@
+{
+  "entities": {
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Global DIAS Foundation portal configuration, community boundary statement, background visual settings, ETHQ Discord/WhatsApp/Form links, and Founder showcase settings.",
+      "type": "object",
+      "properties": {
+        "cohortBanner": { "type": "string", "maxLength": 400 },
+        "weeklyAnnouncement": { "type": "string", "maxLength": 400 },
+        "lab05Integrated": { "type": "boolean" },
+        "relationshipStatement": { "type": "string", "maxLength": 600 },
+        "enrolmentFormUrl": { "type": "string", "maxLength": 500 },
+        "discordInviteUrl": { "type": "string", "maxLength": 500 },
+        "discordInvitePendingVerify": { "type": "boolean" },
+        "discordServerId": { "type": "string", "maxLength": 64 },
+        "discordMemberCount": { "type": "number" },
+        "discordCountNote": { "type": "string", "maxLength": 200 },
+        "discordDescription": { "type": "string", "maxLength": 600 },
+        "whatsappInviteUrl": { "type": "string", "maxLength": 500 },
+        "whatsappTypeLabel": { "type": "string", "maxLength": 60 },
+        "whatsappEscalationNumber": { "type": "string", "maxLength": 32 },
+        "internationalFoundingNote": { "type": "string", "maxLength": 600 },
+        "internationalSponsorNote": { "type": "string", "maxLength": 600 },
+        "internationalPartners": { "type": "array" },
+        "tuitionTiers": { "type": "array" },
+        "pricingNote": { "type": "string", "maxLength": 400 },
+        "backgroundMode": { "type": "string", "enum": ["preset", "url", "media"] },
+        "backgroundUrl": { "type": "string", "maxLength": 500 },
+        "backgroundMediaId": { "type": "string", "maxLength": 128 },
+        "backgroundOverlayOpacity": { "type": "number" },
+        "founderName": { "type": "string", "maxLength": 120 },
+        "founderTitle": { "type": "string", "maxLength": 160 },
+        "founderBio": { "type": "string", "maxLength": 2000 },
+        "founderGalleryMode": { "type": "string", "enum": ["cascade", "cube", "fade"] },
+        "updatedAt": { "type": "string", "maxLength": 64 },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": [
+        "cohortBanner",
+        "weeklyAnnouncement",
+        "lab05Integrated",
+        "relationshipStatement",
+        "enrolmentFormUrl",
+        "discordInviteUrl",
+        "discordInvitePendingVerify",
+        "discordServerId",
+        "discordMemberCount",
+        "discordCountNote",
+        "discordDescription",
+        "whatsappInviteUrl",
+        "whatsappTypeLabel",
+        "backgroundMode",
+        "backgroundUrl",
+        "backgroundMediaId",
+        "backgroundOverlayOpacity",
+        "founderName",
+        "founderTitle",
+        "founderBio",
+        "founderGalleryMode",
+        "updatedAt",
+        "updatedBy"
+      ]
+    },
+    "CourseDoc": {
+      "title": "CourseDoc",
+      "description": "Foundational DIAS Foundation cybersecurity course item (CS101–CS106) with objectives, modules, practical exercises, assessments, tools, package slots, publish state, and study milestones.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "maxLength": 24 },
+        "order": { "type": "number" },
+        "title": { "type": "string", "maxLength": 160 },
+        "cohortStatus": { "type": "string", "enum": ["completed", "current_focus", "upcoming"] },
+        "cohortStatusLabel": { "type": "string", "maxLength": 80 },
+        "packageStatusNote": { "type": "string", "maxLength": 200 },
+        "summary": { "type": "string", "maxLength": 800 },
+        "systemsFocus": { "type": "string", "maxLength": 800 },
+        "safePracticeScope": { "type": "string", "maxLength": 600 },
+        "discordRoutingNote": { "type": "string", "maxLength": 600 },
+        "specialNotice": { "type": "string", "maxLength": 800 },
+        "objectives": { "type": "array" },
+        "modules": { "type": "array" },
+        "exercises": { "type": "array" },
+        "assessments": { "type": "array" },
+        "tools": { "type": "array" },
+        "version": { "type": "string", "maxLength": 40 },
+        "completionInfo": { "type": "string", "maxLength": 240 },
+        "packageAssets": { "type": "array" },
+        "milestones": { "type": "array" },
+        "publishState": { "type": "string", "enum": ["published", "draft"] },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": [
+        "code",
+        "order",
+        "title",
+        "cohortStatus",
+        "cohortStatusLabel",
+        "packageStatusNote",
+        "summary",
+        "systemsFocus",
+        "safePracticeScope",
+        "discordRoutingNote",
+        "specialNotice",
+        "objectives",
+        "modules",
+        "exercises",
+        "assessments",
+        "tools",
+        "version",
+        "completionInfo",
+        "packageAssets",
+        "milestones",
+        "publishState",
+        "updatedAt"
+      ]
+    },
+    "ResourceDoc": {
+      "title": "ResourceDoc",
+      "description": "Searchable & filterable resource library entry for course materials, labs, setup guides, challenges, and quizzes.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "maxLength": 32 },
+        "title": { "type": "string", "maxLength": 160 },
+        "category": { "type": "string", "enum": ["packages", "evaluators", "guides"] },
+        "categoryLabel": { "type": "string", "maxLength": 60 },
+        "week": { "type": "string", "maxLength": 40 },
+        "resourceType": { "type": "string", "maxLength": 60 },
+        "source": { "type": "string", "maxLength": 120 },
+        "version": { "type": "string", "maxLength": 40 },
+        "publishedDate": { "type": "string", "maxLength": 40 },
+        "accessLevel": { "type": "string", "enum": ["Public", "Student", "Admin Only"] },
+        "verifiedStatus": { "type": "string", "maxLength": 240 },
+        "pendingNotice": { "type": "string", "maxLength": 400 },
+        "downloadUrl": { "type": "string", "maxLength": 500 },
+        "isReady": { "type": "boolean" },
+        "order": { "type": "number" },
+        "publishState": { "type": "string", "enum": ["published", "draft"] },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": [
+        "code",
+        "title",
+        "category",
+        "categoryLabel",
+        "week",
+        "resourceType",
+        "source",
+        "version",
+        "publishedDate",
+        "accessLevel",
+        "verifiedStatus",
+        "pendingNotice",
+        "downloadUrl",
+        "isReady",
+        "order",
+        "publishState",
+        "updatedAt"
+      ]
+    },
+    "FaqDoc": {
+      "title": "FaqDoc",
+      "description": "Frequently asked question entry.",
+      "type": "object",
+      "properties": {
+        "question": { "type": "string", "maxLength": 240 },
+        "answer": { "type": "string", "maxLength": 2000 },
+        "category": { "type": "string", "maxLength": 60 },
+        "order": { "type": "number" },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["question", "answer", "category", "order", "updatedAt"]
+    },
+    "PolicyDoc": {
+      "title": "PolicyDoc",
+      "description": "Programme policy document.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 160 },
+        "summary": { "type": "string", "maxLength": 400 },
+        "body": { "type": "string", "maxLength": 4000 },
+        "lastReviewed": { "type": "string", "maxLength": 64 },
+        "order": { "type": "number" },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["title", "summary", "body", "lastReviewed", "order", "updatedAt"]
+    },
+    "MediaAssetDoc": {
+      "title": "MediaAssetDoc",
+      "description": "Autoscaled background or founder gallery image asset stored compactly.",
+      "type": "object",
+      "properties": {
+        "kind": { "type": "string", "enum": ["background", "founder"] },
+        "label": { "type": "string", "maxLength": 140 },
+        "caption": { "type": "string", "maxLength": 240 },
+        "sourceType": { "type": "string", "enum": ["upload", "url", "preset"] },
+        "mimeType": { "type": "string", "maxLength": 64 },
+        "dataOrUrl": { "type": "string", "maxLength": 350000 },
+        "width": { "type": "number" },
+        "height": { "type": "number" },
+        "order": { "type": "number" },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "createdBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": [
+        "kind",
+        "label",
+        "caption",
+        "sourceType",
+        "mimeType",
+        "dataOrUrl",
+        "width",
+        "height",
+        "order",
+        "createdAt",
+        "createdBy"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Explicit administrator allowlist record.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "addedAt": { "type": "string", "maxLength": 64 },
+        "addedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["email", "role", "addedAt", "addedBy"]
+    },
+    "StudentProgressDoc": {
+      "title": "StudentProgressDoc",
+      "description": "Per-user cloud-synced study milestones, granular module completions, MWF session log, and multi-device auto-continue pointer.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "completedMilestones": { "type": "object" },
+        "completedModules": { "type": "object" },
+        "mwfSessions": { "type": "object" },
+        "activeCourseCode": { "type": "string", "maxLength": 24 },
+        "activeModuleIndex": { "type": "number" },
+        "lastPortalTab": { "type": "string", "enum": ["overview", "knowledge", "phone", "rss", "support"] },
+        "lastActiveDevice": { "type": "string", "maxLength": 80 },
+        "terminalHistory": { "type": "array" },
+        "terminalNotes": { "type": "array" },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["ownerUid", "completedMilestones", "mwfSessions", "updatedAt"]
+    },
+    "OnboardingInquiryDoc": {
+      "title": "OnboardingInquiryDoc",
+      "description": "Private onboarding inquiry submitted by prospective learners for review.",
+      "type": "object",
+      "properties": {
+        "handle": { "type": "string", "maxLength": 80 },
+        "device": { "type": "string", "maxLength": 60 },
+        "startingCourse": { "type": "string", "maxLength": 60 },
+        "studyGoal": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["pending_review", "reviewed", "archived"] },
+        "submittedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": [
+        "handle",
+        "device",
+        "startingCourse",
+        "studyGoal",
+        "status",
+        "submittedAt"
+      ]
+    },
+    "AuditLogDoc": {
+      "title": "AuditLogDoc",
+      "description": "Immutable administrator action audit trail record.",
+      "type": "object",
+      "properties": {
+        "action": { "type": "string", "maxLength": 80 },
+        "target": { "type": "string", "maxLength": 160 },
+        "summary": { "type": "string", "maxLength": 400 },
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["action", "target", "summary", "actorUid", "actorEmail", "createdAt"]
+    },
+    "KnowledgeEntryDoc": {
+      "title": "KnowledgeEntryDoc",
+      "description": "Protected student cybersecurity knowledge entry (glossary, command, tool, cheat sheet, mini-lab, or phone command centre module).",
+      "type": "object",
+      "properties": {
+        "kind": { "type": "string", "enum": ["glossary", "command", "tool", "cheatsheet", "minilab", "phone"] },
+        "category": { "type": "string", "maxLength": 80 },
+        "title": { "type": "string", "maxLength": 180 },
+        "summary": { "type": "string", "maxLength": 1200 },
+        "practicalDetail": { "type": "string", "maxLength": 3500 },
+        "commandSyntax": { "type": "string", "maxLength": 400 },
+        "argumentsNote": { "type": "string", "maxLength": 1200 },
+        "exampleOutput": { "type": "string", "maxLength": 1600 },
+        "osSupport": { "type": "string", "maxLength": 240 },
+        "safetyNote": { "type": "string", "maxLength": 1000 },
+        "officialUrl": { "type": "string", "maxLength": 400 },
+        "relatedTerms": { "type": "string", "maxLength": 300 },
+        "linkedCourses": { "type": "array" },
+        "order": { "type": "number" },
+        "publishState": { "type": "string", "enum": ["published", "draft"] },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": [
+        "kind",
+        "category",
+        "title",
+        "summary",
+        "practicalDetail",
+        "commandSyntax",
+        "argumentsNote",
+        "exampleOutput",
+        "osSupport",
+        "safetyNote",
+        "officialUrl",
+        "relatedTerms",
+        "linkedCourses",
+        "order",
+        "publishState",
+        "updatedAt"
+      ]
+    },
+    "NewsBulletinDoc": {
+      "title": "NewsBulletinDoc",
+      "description": "DIAS Foundation briefing and cybersecurity advisory notice.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 200 },
+        "category": { "type": "string", "maxLength": 60 },
+        "summary": { "type": "string", "maxLength": 1000 },
+        "sourceLabel": { "type": "string", "maxLength": 120 },
+        "sourceUrl": { "type": "string", "maxLength": 400 },
+        "publishedDate": { "type": "string", "maxLength": 64 },
+        "linkedCourse": { "type": "string", "maxLength": 32 },
+        "pinned": { "type": "boolean" },
+        "order": { "type": "number" },
+        "publishState": { "type": "string", "enum": ["published", "draft"] },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": [
+        "title",
+        "category",
+        "summary",
+        "sourceLabel",
+        "sourceUrl",
+        "publishedDate",
+        "linkedCourse",
+        "pinned",
+        "order",
+        "publishState",
+        "updatedAt"
+      ]
+    },
+    "LearnerProfileDoc": {
+      "title": "LearnerProfileDoc",
+      "description": "Gated student consent readiness and payment-confirmed enrolment record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 160 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "handle": { "type": "string", "maxLength": 80 },
+        "device": { "type": "string", "maxLength": 60 },
+        "startingCourse": { "type": "string", "maxLength": 60 },
+        "studyGoal": { "type": "string", "maxLength": 400 },
+        "consentAccepted": { "type": "boolean" },
+        "consentVersion": { "type": "string", "maxLength": 20 },
+        "consentSubmittedAt": { "type": "string", "maxLength": 64 },
+        "approved": { "type": "boolean" },
+        "paymentConfirmed": { "type": "boolean" },
+        "approvedCourses": { "type": "array" },
+        "supportStatusNote": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": [
+        "uid",
+        "email",
+        "displayName",
+        "handle",
+        "device",
+        "startingCourse",
+        "studyGoal",
+        "consentAccepted",
+        "consentVersion",
+        "consentSubmittedAt",
+        "approved",
+        "paymentConfirmed",
+        "approvedCourses",
+        "supportStatusNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SupportThreadDoc": {
+      "title": "SupportThreadDoc",
+      "description": "Private DIAS Support Team thread per signed-in learner.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "learnerEmail": { "type": "string", "maxLength": 160 },
+        "learnerHandle": { "type": "string", "maxLength": 80 },
+        "lastMessagePreview": { "type": "string", "maxLength": 280 },
+        "lastSenderRole": { "type": "string", "enum": ["learner", "support_team"] },
+        "unreadBySupport": { "type": "boolean" },
+        "unreadByLearner": { "type": "boolean" },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": [
+        "uid",
+        "learnerEmail",
+        "learnerHandle",
+        "lastMessagePreview",
+        "lastSenderRole",
+        "unreadBySupport",
+        "unreadByLearner",
+        "updatedAt"
+      ]
+    },
+    "SupportMessageDoc": {
+      "title": "SupportMessageDoc",
+      "description": "Individual message or system update notification inside a learner's private DIAS Support Team thread.",
+      "type": "object",
+      "properties": {
+        "senderUid": { "type": "string", "maxLength": 128 },
+        "senderRole": { "type": "string", "enum": ["learner", "support_team"] },
+        "senderLabel": { "type": "string", "maxLength": 80 },
+        "category": { "type": "string", "enum": ["message", "system_update", "notification"] },
+        "body": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": [
+        "senderUid",
+        "senderRole",
+        "senderLabel",
+        "category",
+        "body",
+        "createdAt"
+      ]
+    },
+    "ProgrammeSnapshotDoc": {
+      "title": "ProgrammeSnapshotDoc",
+      "description": "Admin-only full portal configuration snapshot for one-click rollback.",
+      "type": "object",
+      "properties": {
+        "label": { "type": "string", "maxLength": 140 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "createdBy": { "type": "string", "maxLength": 160 },
+        "payloadJson": { "type": "string", "maxLength": 650000 }
+      },
+      "required": ["label", "createdAt", "createdBy", "payloadJson"]
+    }
+  },
+  "firestore": {
+    "/site_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Global site configuration and appearance settings (document id: global)."
+    },
+    "/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/CourseDoc" },
+      "description": "Foundational CS101–CS106 courses managed by Admins."
+    },
+    "/resources/{resourceId}": {
+      "schema": { "$ref": "#/entities/ResourceDoc" },
+      "description": "Resource library entries gated by accessLevel."
+    },
+    "/faqs/{faqId}": {
+      "schema": { "$ref": "#/entities/FaqDoc" },
+      "description": "Programme FAQs managed by Admins."
+    },
+    "/policies/{policyId}": {
+      "schema": { "$ref": "#/entities/PolicyDoc" },
+      "description": "Trust, practice, privacy, attribution, terms, and disclaimer policies managed by Admins."
+    },
+    "/media_assets/{assetId}": {
+      "schema": { "$ref": "#/entities/MediaAssetDoc" },
+      "description": "Autoscaled background and founder gallery image assets."
+    },
+    "/knowledge_entries/{entryId}": {
+      "schema": { "$ref": "#/entities/KnowledgeEntryDoc" },
+      "description": "Protected Knowledge Pack and Phone Command Centre records (approved+paid learners or Admins only)."
+    },
+    "/news_bulletins/{bulletinId}": {
+      "schema": { "$ref": "#/entities/NewsBulletinDoc" },
+      "description": "DIAS coordinator bulletins and briefings."
+    },
+    "/learner_profiles/{uid}": {
+      "schema": { "$ref": "#/entities/LearnerProfileDoc" },
+      "description": "Learner consent submission and payment-confirmed enrolment status."
+    },
+    "/support_threads/{uid}": {
+      "schema": { "$ref": "#/entities/SupportThreadDoc" },
+      "description": "Private DIAS Support Team thread per learner."
+    },
+    "/support_threads/{uid}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/SupportMessageDoc" },
+      "description": "Messages and system updates inside a learner's private support thread."
+    },
+    "/programme_snapshots/{snapshotId}": {
+      "schema": { "$ref": "#/entities/ProgrammeSnapshotDoc" },
+      "description": "Admin rollback snapshots."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Verified programme administrators."
+    },
+    "/student_progress/{uid}": {
+      "schema": { "$ref": "#/entities/StudentProgressDoc" },
+      "description": "Signed-in learner cloud progress sync."
+    },
+    "/onboarding_inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/OnboardingInquiryDoc" },
+      "description": "Prospective learner onboarding requests."
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLogDoc" },
+      "description": "Immutable admin action audit trail."
+    }
+  }
+}

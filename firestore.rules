@@ -1,0 +1,812 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isEmailVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isEmailVerified()
+        && (
+          (
+            request.auth.token.email is string
+            && request.auth.token.email.lower() in [
+              'theodouglasjr@gmail.com',
+              'jadaistudios.offcll@gmail.com'
+            ]
+          )
+          || exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        );
+    }
+
+    function isApprovedLearner() {
+      return isEmailVerified()
+        && exists(/databases/$(database)/documents/learner_profiles/$(request.auth.uid))
+        && get(/databases/$(database)/documents/learner_profiles/$(request.auth.uid)).data.approved == true
+        && get(/databases/$(database)/documents/learner_profiles/$(request.auth.uid)).data.paymentConfirmed == true;
+    }
+
+    function isValidSiteSettings(data) {
+      return data.keys().hasAll([
+          'cohortBanner',
+          'weeklyAnnouncement',
+          'lab05Integrated',
+          'relationshipStatement',
+          'enrolmentFormUrl',
+          'discordInviteUrl',
+          'discordInvitePendingVerify',
+          'discordServerId',
+          'discordMemberCount',
+          'discordCountNote',
+          'discordDescription',
+          'whatsappInviteUrl',
+          'whatsappTypeLabel',
+          'backgroundMode',
+          'backgroundUrl',
+          'backgroundMediaId',
+          'backgroundOverlayOpacity',
+          'founderName',
+          'founderTitle',
+          'founderBio',
+          'founderGalleryMode',
+          'updatedAt',
+          'updatedBy'
+        ])
+        && data.keys().hasOnly([
+          'cohortBanner',
+          'weeklyAnnouncement',
+          'lab05Integrated',
+          'relationshipStatement',
+          'enrolmentFormUrl',
+          'discordInviteUrl',
+          'discordInvitePendingVerify',
+          'discordServerId',
+          'discordMemberCount',
+          'discordCountNote',
+          'discordDescription',
+          'whatsappInviteUrl',
+          'whatsappTypeLabel',
+          'whatsappEscalationNumber',
+          'internationalFoundingNote',
+          'internationalSponsorNote',
+          'internationalPartners',
+          'tuitionTiers',
+          'pricingNote',
+          'backgroundMode',
+          'backgroundUrl',
+          'backgroundMediaId',
+          'backgroundOverlayOpacity',
+          'founderName',
+          'founderTitle',
+          'founderBio',
+          'founderGalleryMode',
+          'updatedAt',
+          'updatedBy'
+        ])
+        && data.cohortBanner is string && data.cohortBanner.size() <= 400
+        && data.weeklyAnnouncement is string && data.weeklyAnnouncement.size() <= 400
+        && data.lab05Integrated is bool
+        && data.relationshipStatement is string && data.relationshipStatement.size() <= 600
+        && data.enrolmentFormUrl is string && data.enrolmentFormUrl.size() <= 500
+        && data.discordInviteUrl is string && data.discordInviteUrl.size() <= 500
+        && data.discordInvitePendingVerify is bool
+        && data.discordServerId is string && data.discordServerId.size() <= 64
+        && data.discordMemberCount is number
+        && data.discordCountNote is string && data.discordCountNote.size() <= 200
+        && data.discordDescription is string && data.discordDescription.size() <= 600
+        && data.whatsappInviteUrl is string && data.whatsappInviteUrl.size() <= 500
+        && data.whatsappTypeLabel is string && data.whatsappTypeLabel.size() <= 60
+        && (!('whatsappEscalationNumber' in data) || (data.whatsappEscalationNumber is string && data.whatsappEscalationNumber.size() <= 32))
+        && (!('internationalFoundingNote' in data) || (data.internationalFoundingNote is string && data.internationalFoundingNote.size() <= 600))
+        && (!('internationalSponsorNote' in data) || (data.internationalSponsorNote is string && data.internationalSponsorNote.size() <= 600))
+        && (!('internationalPartners' in data) || (data.internationalPartners is list && data.internationalPartners.size() <= 8 && (data.internationalPartners.size() == 0 || data.internationalPartners[0] is map)))
+        && (!('tuitionTiers' in data) || (data.tuitionTiers is list && data.tuitionTiers.size() <= 8 && (data.tuitionTiers.size() == 0 || data.tuitionTiers[0] is map)))
+        && (!('pricingNote' in data) || (data.pricingNote is string && data.pricingNote.size() <= 400))
+        && data.backgroundMode in ['preset', 'url', 'media']
+        && data.backgroundUrl is string && data.backgroundUrl.size() <= 500
+        && data.backgroundMediaId is string && data.backgroundMediaId.size() <= 128
+        && data.backgroundOverlayOpacity is number
+        && data.founderName is string && data.founderName.size() <= 120
+        && data.founderTitle is string && data.founderTitle.size() <= 160
+        && data.founderBio is string && data.founderBio.size() <= 2000
+        && data.founderGalleryMode in ['cascade', 'cube', 'fade']
+        && data.updatedAt is string && data.updatedAt.size() <= 64
+        && data.updatedBy is string && data.updatedBy.size() <= 128;
+    }
+
+    function isValidCourse(data) {
+      return data.keys().hasAll([
+          'code',
+          'order',
+          'title',
+          'cohortStatus',
+          'cohortStatusLabel',
+          'packageStatusNote',
+          'summary',
+          'systemsFocus',
+          'safePracticeScope',
+          'discordRoutingNote',
+          'specialNotice',
+          'objectives',
+          'modules',
+          'exercises',
+          'assessments',
+          'tools',
+          'version',
+          'completionInfo',
+          'packageAssets',
+          'milestones',
+          'publishState',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'code',
+          'order',
+          'title',
+          'cohortStatus',
+          'cohortStatusLabel',
+          'packageStatusNote',
+          'summary',
+          'systemsFocus',
+          'safePracticeScope',
+          'discordRoutingNote',
+          'specialNotice',
+          'objectives',
+          'modules',
+          'exercises',
+          'assessments',
+          'tools',
+          'version',
+          'completionInfo',
+          'packageAssets',
+          'milestones',
+          'publishState',
+          'updatedAt'
+        ])
+        && data.code is string && data.code.size() >= 1 && data.code.size() <= 24
+        && data.order is number
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 160
+        && data.cohortStatus in ['completed', 'current_focus', 'upcoming']
+        && data.cohortStatusLabel is string && data.cohortStatusLabel.size() <= 80
+        && data.packageStatusNote is string && data.packageStatusNote.size() <= 200
+        && data.summary is string && data.summary.size() <= 800
+        && data.systemsFocus is string && data.systemsFocus.size() <= 800
+        && data.safePracticeScope is string && data.safePracticeScope.size() <= 600
+        && data.discordRoutingNote is string && data.discordRoutingNote.size() <= 600
+        && data.specialNotice is string && data.specialNotice.size() <= 800
+        && data.objectives is list && data.objectives.size() <= 12
+        && (data.objectives.size() == 0 || data.objectives[0] is string)
+        && data.modules is list && data.modules.size() <= 16
+        && (data.modules.size() == 0 || data.modules[0] is string)
+        && data.exercises is list && data.exercises.size() <= 12
+        && (data.exercises.size() == 0 || data.exercises[0] is string)
+        && data.assessments is list && data.assessments.size() <= 12
+        && (data.assessments.size() == 0 || data.assessments[0] is string)
+        && data.tools is list && data.tools.size() <= 12
+        && (data.tools.size() == 0 || data.tools[0] is string)
+        && data.version is string && data.version.size() <= 40
+        && data.completionInfo is string && data.completionInfo.size() <= 240
+        && data.packageAssets is list && data.packageAssets.size() <= 10
+        && (data.packageAssets.size() == 0 || data.packageAssets[0] is map)
+        && data.milestones is list && data.milestones.size() <= 12
+        && (data.milestones.size() == 0 || data.milestones[0] is map)
+        && data.publishState in ['published', 'draft']
+        && data.updatedAt is string && data.updatedAt.size() <= 64;
+    }
+
+    function isValidResource(data) {
+      return data.keys().hasAll([
+          'code',
+          'title',
+          'category',
+          'categoryLabel',
+          'week',
+          'resourceType',
+          'source',
+          'version',
+          'publishedDate',
+          'accessLevel',
+          'verifiedStatus',
+          'pendingNotice',
+          'downloadUrl',
+          'isReady',
+          'order',
+          'publishState',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'code',
+          'title',
+          'category',
+          'categoryLabel',
+          'week',
+          'resourceType',
+          'source',
+          'version',
+          'publishedDate',
+          'accessLevel',
+          'verifiedStatus',
+          'pendingNotice',
+          'downloadUrl',
+          'isReady',
+          'order',
+          'publishState',
+          'updatedAt'
+        ])
+        && data.code is string && data.code.size() >= 1 && data.code.size() <= 32
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 160
+        && data.category in ['packages', 'evaluators', 'guides']
+        && data.categoryLabel is string && data.categoryLabel.size() <= 60
+        && data.week is string && data.week.size() <= 40
+        && data.resourceType is string && data.resourceType.size() <= 60
+        && data.source is string && data.source.size() <= 120
+        && data.version is string && data.version.size() <= 40
+        && data.publishedDate is string && data.publishedDate.size() <= 40
+        && data.accessLevel in ['Public', 'Student', 'Admin Only']
+        && data.verifiedStatus is string && data.verifiedStatus.size() <= 240
+        && data.pendingNotice is string && data.pendingNotice.size() <= 400
+        && data.downloadUrl is string && data.downloadUrl.size() <= 500
+        && data.isReady is bool
+        && data.order is number
+        && data.publishState in ['published', 'draft']
+        && data.updatedAt is string && data.updatedAt.size() <= 64;
+    }
+
+    function isValidFaq(data) {
+      return data.keys().hasAll(['question', 'answer', 'category', 'order', 'updatedAt'])
+        && data.keys().hasOnly(['question', 'answer', 'category', 'order', 'updatedAt'])
+        && data.question is string && data.question.size() >= 3 && data.question.size() <= 240
+        && data.answer is string && data.answer.size() >= 3 && data.answer.size() <= 2000
+        && data.category is string && data.category.size() <= 60
+        && data.order is number
+        && data.updatedAt is string && data.updatedAt.size() <= 64;
+    }
+
+    function isValidPolicy(data) {
+      return data.keys().hasAll(['title', 'summary', 'body', 'lastReviewed', 'order', 'updatedAt'])
+        && data.keys().hasOnly(['title', 'summary', 'body', 'lastReviewed', 'order', 'updatedAt'])
+        && data.title is string && data.title.size() >= 2 && data.title.size() <= 160
+        && data.summary is string && data.summary.size() <= 400
+        && data.body is string && data.body.size() >= 5 && data.body.size() <= 4000
+        && data.lastReviewed is string && data.lastReviewed.size() <= 64
+        && data.order is number
+        && data.updatedAt is string && data.updatedAt.size() <= 64;
+    }
+
+    function isValidMediaAsset(data) {
+      return data.keys().hasAll([
+          'kind',
+          'label',
+          'caption',
+          'sourceType',
+          'mimeType',
+          'dataOrUrl',
+          'width',
+          'height',
+          'order',
+          'createdAt',
+          'createdBy'
+        ])
+        && data.keys().hasOnly([
+          'kind',
+          'label',
+          'caption',
+          'sourceType',
+          'mimeType',
+          'dataOrUrl',
+          'width',
+          'height',
+          'order',
+          'createdAt',
+          'createdBy'
+        ])
+        && data.kind in ['background', 'founder']
+        && data.label is string && data.label.size() >= 1 && data.label.size() <= 140
+        && data.caption is string && data.caption.size() <= 240
+        && data.sourceType in ['upload', 'url', 'preset']
+        && data.mimeType is string && data.mimeType.size() <= 64
+        && data.dataOrUrl is string && data.dataOrUrl.size() >= 1 && data.dataOrUrl.size() <= 350000
+        && data.width is number
+        && data.height is number
+        && data.order is number
+        && data.createdAt is string && data.createdAt.size() <= 64
+        && data.createdBy is string && data.createdBy.size() <= 128;
+    }
+
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['email', 'role', 'addedAt', 'addedBy'])
+        && data.keys().hasOnly(['email', 'role', 'addedAt', 'addedBy'])
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+        && data.role == 'admin'
+        && data.addedAt is string && data.addedAt.size() <= 64
+        && data.addedBy is string && data.addedBy.size() <= 128;
+    }
+
+    function isValidStudentProgress(data) {
+      return data.keys().hasAll(['ownerUid', 'completedMilestones', 'mwfSessions', 'updatedAt'])
+        && data.keys().hasOnly([
+          'ownerUid',
+          'completedMilestones',
+          'completedModules',
+          'mwfSessions',
+          'activeCourseCode',
+          'activeModuleIndex',
+          'lastPortalTab',
+          'lastActiveDevice',
+          'terminalHistory',
+          'terminalNotes',
+          'updatedAt'
+        ])
+        && data.ownerUid is string && data.ownerUid.size() >= 1 && data.ownerUid.size() <= 128
+        && data.completedMilestones is map
+        && (!('completedModules' in data) || data.completedModules is map)
+        && data.mwfSessions is map
+        && (!('activeCourseCode' in data) || (data.activeCourseCode is string && data.activeCourseCode.size() <= 24))
+        && (!('activeModuleIndex' in data) || data.activeModuleIndex is number)
+        && (!('lastPortalTab' in data) || data.lastPortalTab in ['overview', 'knowledge', 'phone', 'rss', 'support'])
+        && (!('lastActiveDevice' in data) || (data.lastActiveDevice is string && data.lastActiveDevice.size() <= 80))
+        && (!('terminalHistory' in data) || (data.terminalHistory is list && data.terminalHistory.size() <= 40 && (data.terminalHistory.size() == 0 || data.terminalHistory[0] is string)))
+        && (!('terminalNotes' in data) || (data.terminalNotes is list && data.terminalNotes.size() <= 30 && (data.terminalNotes.size() == 0 || data.terminalNotes[0] is map)))
+        && data.updatedAt is string && data.updatedAt.size() <= 64;
+    }
+
+    function isValidInquiry(data) {
+      return data.keys().hasAll(['handle', 'device', 'startingCourse', 'studyGoal', 'status', 'submittedAt'])
+        && data.keys().hasOnly(['handle', 'device', 'startingCourse', 'studyGoal', 'status', 'submittedAt'])
+        && data.handle is string && data.handle.size() >= 2 && data.handle.size() <= 80
+        && data.device is string && data.device.size() >= 2 && data.device.size() <= 60
+        && data.startingCourse is string && data.startingCourse.size() >= 2 && data.startingCourse.size() <= 60
+        && data.studyGoal is string && data.studyGoal.size() <= 300
+        && data.status in ['pending_review', 'reviewed', 'archived']
+        && data.submittedAt is string && data.submittedAt.size() <= 64;
+    }
+
+    function isValidAuditLog(data) {
+      return data.keys().hasAll(['action', 'target', 'summary', 'actorUid', 'actorEmail', 'createdAt'])
+        && data.keys().hasOnly(['action', 'target', 'summary', 'actorUid', 'actorEmail', 'createdAt'])
+        && data.action is string && data.action.size() >= 1 && data.action.size() <= 80
+        && data.target is string && data.target.size() >= 1 && data.target.size() <= 160
+        && data.summary is string && data.summary.size() <= 400
+        && data.actorUid is string && data.actorUid.size() >= 1 && data.actorUid.size() <= 128
+        && data.actorEmail is string && data.actorEmail.size() <= 160
+        && data.createdAt is string && data.createdAt.size() <= 64;
+    }
+
+    function isValidKnowledgeEntry(data) {
+      return data.keys().hasAll([
+          'kind',
+          'category',
+          'title',
+          'summary',
+          'practicalDetail',
+          'commandSyntax',
+          'argumentsNote',
+          'exampleOutput',
+          'osSupport',
+          'safetyNote',
+          'officialUrl',
+          'relatedTerms',
+          'linkedCourses',
+          'order',
+          'publishState',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'kind',
+          'category',
+          'title',
+          'summary',
+          'practicalDetail',
+          'commandSyntax',
+          'argumentsNote',
+          'exampleOutput',
+          'osSupport',
+          'safetyNote',
+          'officialUrl',
+          'relatedTerms',
+          'linkedCourses',
+          'order',
+          'publishState',
+          'updatedAt'
+        ])
+        && data.kind in ['glossary', 'command', 'tool', 'cheatsheet', 'minilab', 'phone']
+        && data.category is string && data.category.size() >= 1 && data.category.size() <= 80
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 180
+        && data.summary is string && data.summary.size() <= 1200
+        && data.practicalDetail is string && data.practicalDetail.size() <= 3500
+        && data.commandSyntax is string && data.commandSyntax.size() <= 400
+        && data.argumentsNote is string && data.argumentsNote.size() <= 1200
+        && data.exampleOutput is string && data.exampleOutput.size() <= 1600
+        && data.osSupport is string && data.osSupport.size() <= 240
+        && data.safetyNote is string && data.safetyNote.size() <= 1000
+        && data.officialUrl is string && data.officialUrl.size() <= 400
+        && data.relatedTerms is string && data.relatedTerms.size() <= 300
+        && data.linkedCourses is list && data.linkedCourses.size() <= 6
+        && (data.linkedCourses.size() == 0 || data.linkedCourses[0] is string)
+        && data.order is number
+        && data.publishState in ['published', 'draft']
+        && data.updatedAt is string && data.updatedAt.size() <= 64;
+    }
+
+    function isValidNewsBulletin(data) {
+      return data.keys().hasAll([
+          'title',
+          'category',
+          'summary',
+          'sourceLabel',
+          'sourceUrl',
+          'publishedDate',
+          'linkedCourse',
+          'pinned',
+          'order',
+          'publishState',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'title',
+          'category',
+          'summary',
+          'sourceLabel',
+          'sourceUrl',
+          'publishedDate',
+          'linkedCourse',
+          'pinned',
+          'order',
+          'publishState',
+          'updatedAt'
+        ])
+        && data.title is string && data.title.size() >= 2 && data.title.size() <= 200
+        && data.category is string && data.category.size() <= 60
+        && data.summary is string && data.summary.size() <= 1000
+        && data.sourceLabel is string && data.sourceLabel.size() <= 120
+        && data.sourceUrl is string && data.sourceUrl.size() <= 400
+        && data.publishedDate is string && data.publishedDate.size() <= 64
+        && data.linkedCourse is string && data.linkedCourse.size() <= 32
+        && data.pinned is bool
+        && data.order is number
+        && data.publishState in ['published', 'draft']
+        && data.updatedAt is string && data.updatedAt.size() <= 64;
+    }
+
+    function isValidLearnerProfile(data) {
+      return data.keys().hasAll([
+          'uid',
+          'email',
+          'displayName',
+          'handle',
+          'device',
+          'startingCourse',
+          'studyGoal',
+          'consentAccepted',
+          'consentVersion',
+          'consentSubmittedAt',
+          'approved',
+          'paymentConfirmed',
+          'approvedCourses',
+          'supportStatusNote',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid',
+          'email',
+          'displayName',
+          'handle',
+          'device',
+          'startingCourse',
+          'studyGoal',
+          'consentAccepted',
+          'consentVersion',
+          'consentSubmittedAt',
+          'approved',
+          'paymentConfirmed',
+          'approvedCourses',
+          'supportStatusNote',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128
+        && data.email is string && data.email.size() <= 160
+        && data.displayName is string && data.displayName.size() <= 120
+        && data.handle is string && data.handle.size() >= 2 && data.handle.size() <= 80
+        && data.device is string && data.device.size() <= 60
+        && data.startingCourse is string && data.startingCourse.size() <= 60
+        && data.studyGoal is string && data.studyGoal.size() <= 400
+        && data.consentAccepted is bool
+        && data.consentVersion is string && data.consentVersion.size() <= 20
+        && data.consentSubmittedAt is string && data.consentSubmittedAt.size() <= 64
+        && data.approved is bool
+        && data.paymentConfirmed is bool
+        && data.approvedCourses is list && data.approvedCourses.size() <= 12
+        && (data.approvedCourses.size() == 0 || data.approvedCourses[0] is string)
+        && data.supportStatusNote is string && data.supportStatusNote.size() <= 400
+        && data.createdAt is string && data.createdAt.size() <= 64
+        && data.updatedAt is string && data.updatedAt.size() <= 64;
+    }
+
+    function isValidSupportThread(data) {
+      return data.keys().hasAll([
+          'uid',
+          'learnerEmail',
+          'learnerHandle',
+          'lastMessagePreview',
+          'lastSenderRole',
+          'unreadBySupport',
+          'unreadByLearner',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid',
+          'learnerEmail',
+          'learnerHandle',
+          'lastMessagePreview',
+          'lastSenderRole',
+          'unreadBySupport',
+          'unreadByLearner',
+          'updatedAt'
+        ])
+        && data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128
+        && data.learnerEmail is string && data.learnerEmail.size() <= 160
+        && data.learnerHandle is string && data.learnerHandle.size() <= 80
+        && data.lastMessagePreview is string && data.lastMessagePreview.size() <= 280
+        && data.lastSenderRole in ['learner', 'support_team']
+        && data.unreadBySupport is bool
+        && data.unreadByLearner is bool
+        && data.updatedAt is string && data.updatedAt.size() <= 64;
+    }
+
+    function isValidSupportMessage(data) {
+      return data.keys().hasAll([
+          'senderUid',
+          'senderRole',
+          'senderLabel',
+          'category',
+          'body',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'senderUid',
+          'senderRole',
+          'senderLabel',
+          'category',
+          'body',
+          'createdAt'
+        ])
+        && data.senderUid is string && data.senderUid.size() >= 1 && data.senderUid.size() <= 128
+        && data.senderRole in ['learner', 'support_team']
+        && data.senderLabel is string && data.senderLabel.size() >= 1 && data.senderLabel.size() <= 80
+        && data.category in ['message', 'system_update', 'notification']
+        && data.body is string && data.body.size() >= 1 && data.body.size() <= 2000
+        && data.createdAt is string && data.createdAt.size() <= 64;
+    }
+
+    function isValidProgrammeSnapshot(data) {
+      return data.keys().hasAll(['label', 'createdAt', 'createdBy', 'payloadJson'])
+        && data.keys().hasOnly(['label', 'createdAt', 'createdBy', 'payloadJson'])
+        && data.label is string && data.label.size() >= 1 && data.label.size() <= 140
+        && data.createdAt is string && data.createdAt.size() <= 64
+        && data.createdBy is string && data.createdBy.size() <= 160
+        && data.payloadJson is string && data.payloadJson.size() >= 2 && data.payloadJson.size() <= 650000;
+    }
+
+    // Connection health check
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // Public programme content collections (Admin-only writes)
+    match /site_settings/{settingId} {
+      allow get: if isValidId(settingId);
+      allow list: if true;
+      allow create, update: if isValidId(settingId) && isAdmin() && isValidSiteSettings(incoming());
+      allow delete: if isValidId(settingId) && isAdmin();
+    }
+
+    match /courses/{courseId} {
+      allow get: if isValidId(courseId);
+      allow list: if true;
+      allow create, update: if isValidId(courseId) && isAdmin() && isValidCourse(incoming());
+      allow delete: if isValidId(courseId) && isAdmin();
+    }
+
+    // Resource items strictly gated by accessLevel ('Public' vs 'Student' vs 'Admin Only')
+    match /resources/{resourceId} {
+      allow get: if isValidId(resourceId)
+        && (
+          isAdmin()
+          || existing().accessLevel == 'Public'
+          || (existing().accessLevel == 'Student' && isApprovedLearner())
+        );
+      allow list: if isAdmin()
+        || existing().accessLevel == 'Public'
+        || (existing().accessLevel in ['Public', 'Student'] && isApprovedLearner());
+      allow create, update: if isValidId(resourceId) && isAdmin() && isValidResource(incoming());
+      allow delete: if isValidId(resourceId) && isAdmin();
+    }
+
+    match /faqs/{faqId} {
+      allow get: if isValidId(faqId);
+      allow list: if true;
+      allow create, update: if isValidId(faqId) && isAdmin() && isValidFaq(incoming());
+      allow delete: if isValidId(faqId) && isAdmin();
+    }
+
+    match /policies/{policyId} {
+      allow get: if isValidId(policyId);
+      allow list: if true;
+      allow create, update: if isValidId(policyId) && isAdmin() && isValidPolicy(incoming());
+      allow delete: if isValidId(policyId) && isAdmin();
+    }
+
+    match /media_assets/{assetId} {
+      allow get: if isValidId(assetId);
+      allow list: if true;
+      allow create, update: if isValidId(assetId) && isAdmin() && isValidMediaAsset(incoming());
+      allow delete: if isValidId(assetId) && isAdmin();
+    }
+
+    // Knowledge Pack & Phone Command Centre records (Approved+Paid Learners or Admins only)
+    match /knowledge_entries/{entryId} {
+      allow get: if isValidId(entryId) && (isAdmin() || isApprovedLearner());
+      allow list: if isAdmin() || isApprovedLearner();
+      allow create, update: if isValidId(entryId) && isAdmin() && isValidKnowledgeEntry(incoming());
+      allow delete: if isValidId(entryId) && isAdmin();
+    }
+
+    match /news_bulletins/{bulletinId} {
+      allow get: if isValidId(bulletinId);
+      allow list: if true;
+      allow create, update: if isValidId(bulletinId) && isAdmin() && isValidNewsBulletin(incoming());
+      allow delete: if isValidId(bulletinId) && isAdmin();
+    }
+
+    // Learner consent and enrolment payment verification records
+    match /learner_profiles/{uid} {
+      allow get: if isValidId(uid) && isEmailVerified() && (request.auth.uid == uid || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(uid)
+        && isEmailVerified()
+        && isValidLearnerProfile(incoming())
+        && (
+          isAdmin()
+          || (
+            request.auth.uid == uid
+            && incoming().uid == request.auth.uid
+            && incoming().approved == false
+            && incoming().paymentConfirmed == false
+            && incoming().approvedCourses.size() == 0
+          )
+        );
+      allow update: if isValidId(uid)
+        && isEmailVerified()
+        && isValidLearnerProfile(incoming())
+        && (
+          isAdmin()
+          || (
+            request.auth.uid == uid
+            && incoming().uid == existing().uid
+            && incoming().approved == existing().approved
+            && incoming().paymentConfirmed == existing().paymentConfirmed
+            && incoming().approvedCourses == existing().approvedCourses
+            && incoming().supportStatusNote == existing().supportStatusNote
+            && incoming().createdAt == existing().createdAt
+          )
+        );
+      allow delete: if isValidId(uid) && isAdmin();
+    }
+
+    // Private Support Team threads & messages (learner sees DIAS Support Team only)
+    match /support_threads/{uid} {
+      allow get: if isValidId(uid) && isEmailVerified() && (request.auth.uid == uid || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(uid)
+        && isEmailVerified()
+        && isValidSupportThread(incoming())
+        && (isAdmin() || (request.auth.uid == uid && incoming().uid == request.auth.uid));
+      allow update: if isValidId(uid)
+        && isEmailVerified()
+        && isValidSupportThread(incoming())
+        && (
+          isAdmin()
+          || (
+            request.auth.uid == uid
+            && incoming().uid == existing().uid
+            && (
+              incoming().lastSenderRole == 'learner'
+              || incoming().diff(existing()).affectedKeys().hasOnly(['unreadByLearner'])
+            )
+          )
+        );
+      allow delete: if isValidId(uid) && isAdmin();
+
+      match /messages/{messageId} {
+        allow get: if isValidId(uid) && isValidId(messageId) && isEmailVerified() && (request.auth.uid == uid || isAdmin());
+        allow list: if isValidId(uid) && isEmailVerified() && (request.auth.uid == uid || isAdmin());
+        allow create: if isValidId(uid)
+          && isValidId(messageId)
+          && isEmailVerified()
+          && isValidSupportMessage(incoming())
+          && (
+            isAdmin()
+            || (
+              request.auth.uid == uid
+              && (
+                (incoming().senderUid == request.auth.uid && incoming().senderRole == 'learner' && incoming().category == 'message')
+                || (incoming().senderUid == 'system' && incoming().senderRole == 'support_team' && incoming().category == 'system_update')
+              )
+            )
+          );
+        allow update, delete: if isValidId(uid) && isValidId(messageId) && isAdmin();
+      }
+    }
+
+    // Admin programme rollback snapshots
+    match /programme_snapshots/{snapshotId} {
+      allow get: if isValidId(snapshotId) && isAdmin();
+      allow list: if isAdmin();
+      allow create, update: if isValidId(snapshotId) && isAdmin() && isValidProgrammeSnapshot(incoming());
+      allow delete: if isValidId(snapshotId) && isAdmin();
+    }
+
+    // Admin allowlist (strictly restricted)
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && isEmailVerified() && (request.auth.uid == uid || isAdmin());
+      allow list: if isAdmin();
+      allow create, update: if isValidId(uid) && isAdmin() && isValidAdminUser(incoming());
+      allow delete: if isValidId(uid) && isAdmin();
+    }
+
+    // Optional student progress cloud sync (owner or Admin)
+    match /student_progress/{uid} {
+      allow get: if isValidId(uid) && isEmailVerified() && (request.auth.uid == uid || isAdmin());
+      allow list: if isAdmin() || (isEmailVerified() && existing().ownerUid == request.auth.uid);
+      allow create, update: if isValidId(uid)
+        && isEmailVerified()
+        && request.auth.uid == uid
+        && isValidStudentProgress(incoming())
+        && incoming().ownerUid == request.auth.uid;
+      allow delete: if isValidId(uid) && isEmailVerified() && (request.auth.uid == uid || isAdmin());
+    }
+
+    // Onboarding inquiries (public create as pending_review; Admin-only read/manage)
+    match /onboarding_inquiries/{inquiryId} {
+      allow create: if isValidId(inquiryId)
+        && isValidInquiry(incoming())
+        && incoming().status == 'pending_review';
+      allow get, list: if isAdmin();
+      allow update: if isValidId(inquiryId) && isAdmin() && isValidInquiry(incoming());
+      allow delete: if isValidId(inquiryId) && isAdmin();
+    }
+
+    // Immutable admin audit log (Admin read/create only)
+    match /audit_logs/{logId} {
+      allow get, list: if isAdmin();
+      allow create: if isValidId(logId)
+        && isAdmin()
+        && isValidAuditLog(incoming())
+        && incoming().actorUid == request.auth.uid;
+      allow update, delete: if false;
+    }
+  }
+}
