@@ -8,6 +8,7 @@ import {
   LogIn,
   RefreshCw,
   ShieldCheck,
+  Building2,
 } from 'lucide-react';
 import { useState } from 'react';
 import { useStudy } from '../context/StudyContext';
@@ -217,6 +218,18 @@ export function HeroSection() {
                 </span>
               </h1>
 
+              {/* Founder Message Teaser CTA */}
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <button
+                  type="button"
+                  onClick={() => navigate('about')}
+                  className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-[#C9A84C]/90 hover:bg-[#C9A84C] px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#1C1506] transition-all duration-300 shadow-lg shadow-amber-500/25 hover:shadow-amber-500/40"
+                >
+                  <span>A Dream Greater Than Myself</span>
+                  <ChevronDown className="h-3.5 w-3.5 transition-transform duration-300" />
+                </button>
+              </div>
+
               <p className="max-w-2xl text-sm sm:text-base leading-relaxed text-slate-700 dark:text-[#E8ECF3]/90 font-medium">
                 University-calibre foundational cybersecurity study (CS101–CS106) built
                 for Android Termux and laptops, structured into verified in-app lessons.
@@ -278,6 +291,14 @@ export function HeroSection() {
                     </p>
                   </div>
                 )}
+
+                {/* Trust & Authority Strip */}
+                <div className="mt-3 flex items-center gap-3 text-xs font-medium text-emerald-600 dark:text-[#00FF66]">
+                  <ShieldCheck className="h-3 w-3" /> Certified Secure
+                  <ShieldCheck className="h-3 w-3" /> FIPS-aligned
+                  <Globe2 className="h-3 w-3" /> Google AI Studio
+                  <Building2 className="h-3 w-3" /> Independent Non-Accredited
+                </div>
               </div>
             </div>
 
