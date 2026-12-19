@@ -129,6 +129,16 @@ export function Navbar() {
               </button>
             );
           })}
+          {/* Inline Portal Search */}
+          <div className="relative w-48">
+            <Search className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-slate-400" />
+            <input
+              type="text"
+              placeholder="Search courses, RSS, or knowledge..."
+              className="pl-8 pr-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-[#0A0F13]/70 text-xs sm:text-sm font-medium placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-cyan-500 transition-colors"
+              aria-label="Global search"
+            />
+          </div>
 
           {user && (
             <button
@@ -353,16 +363,6 @@ export function Navbar() {
               </button>
             );
           })}
-          {/* Inline Portal Search */}
-          <div className="relative w-48 hidden sm:block">
-            <Search className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-slate-400" />
-            <input
-              type="text"
-              placeholder="Search courses, RSS, or knowledge..."
-              className="pl-8 pr-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-[#0A0F13]/70 text-xs sm:text-sm font-medium placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-cyan-500 transition-colors"
-              aria-label="Global search"
-            />
-          </div>
           {user && (
               <button
                 type="button"

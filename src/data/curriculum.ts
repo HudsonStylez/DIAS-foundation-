@@ -1077,8 +1077,6 @@ export const DEFAULT_FAQS: FaqItem[] = [
     order: 6,
     updatedAt: '',
   },
-];
-
   {
     id: 'faq-study-log',
     question: 'Where do I find the independent study log and course checklists?',
