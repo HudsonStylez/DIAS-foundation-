@@ -10,6 +10,7 @@ import { CubeShowcase } from './components/CubeShowcase';
 import { DiscoverPage } from './components/DiscoverPage';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { EvaluatorsSection } from './components/EvaluatorsSection';
+import { FluentSection } from './components/FluentSection';
 import { Footer } from './components/Footer';
 import { FounderGallery } from './components/FounderGallery';
 import { HeroSection } from './components/HeroSection';
@@ -301,7 +302,7 @@ function PortalShell() {
   return (
     <div
       id="top"
-      className="isolate relative min-h-screen overflow-x-clip text-slate-900 dark:text-[#E8ECF3]"
+      className="isolate relative min-h-screen overflow-x-clip text-[var(--ds-text-primary)] antialiased"
     >
       {/* Synced Sliding Architectural Photography + Stark Kinetic HUD + Matrix Rain Across Every Page */}
       <AmbientStageBackdrop
@@ -325,36 +326,78 @@ function PortalShell() {
       <main className="relative z-10">
         {page === 'home' && (
           <>
-            <HeroSection />
-            <HomeMidsectionShowcase />
+            <FluentSection accent="cyan" padding="py-12 sm:py-16 animateIn">
+              <HeroSection />
+            </FluentSection>
+            <FluentSection accent="emerald" padding="py-12 sm:py-16 animateIn" blur={24} opacity={0.05}>
+              <HomeMidsectionShowcase />
+            </FluentSection>
           </>
         )}
 
         {page === 'foundation' &&
           (selectedCourse ? (
-            <CourseDetailPage course={selectedCourse} />
+            <FluentSection accent="cyan" padding="py-8 sm:py-12 animateIn">
+              <CourseDetailPage course={selectedCourse} />
+            </FluentSection>
           ) : (
             <>
-              <CoursesSection />
-              <EvaluatorsSection />
+              <FluentSection accent="cyan" padding="py-10 sm:py-14 animateIn">
+                <CoursesSection />
+              </FluentSection>
+              <FluentSection accent="violet" padding="py-10 sm:py-14 animateIn" blur={22} opacity={0.04}>
+                <EvaluatorsSection />
+              </FluentSection>
             </>
           ))}
 
-        {page === 'experience' && <LearningExperiencePage />}
+        {page === 'experience' && (
+          <FluentSection accent="emerald" padding="py-10 sm:py-14 animateIn">
+            <LearningExperiencePage />
+          </FluentSection>
+        )}
 
-        {page === 'discover' && <DiscoverPage />}
+        {page === 'discover' && (
+          <FluentSection accent="amber" padding="py-10 sm:py-14 animateIn">
+            <DiscoverPage />
+          </FluentSection>
+        )}
 
-        {page === 'promotion' && <PromotionPage />}
+        {page === 'promotion' && (
+          <FluentSection accent="amber" padding="py-10 sm:py-14 animateIn">
+            <PromotionPage />
+          </FluentSection>
+        )}
 
-        {page === 'enquiries' && <OnboardingSection />}
+        {page === 'enquiries' && (
+          <FluentSection accent="violet" padding="py-10 sm:py-14 animateIn">
+            <OnboardingSection />
+          </FluentSection>
+        )}
 
-        {page === 'portal' && <StudentPortalPage />}
+        {page === 'portal' && (
+          <FluentSection accent="cyan" padding="py-8 sm:py-10 animateIn">
+            <StudentPortalPage />
+          </FluentSection>
+        )}
 
-        {page === 'about' && <AboutFounderPage />}
+        {page === 'about' && (
+          <FluentSection accent="violet" padding="py-10 sm:py-14 animateIn">
+            <AboutFounderPage />
+          </FluentSection>
+        )}
 
-        {page === 'policies' && <PoliciesFaqPage />}
+        {page === 'policies' && (
+          <FluentSection accent="emerald" padding="py-10 sm:py-14 animateIn">
+            <PoliciesFaqPage />
+          </FluentSection>
+        )}
 
-        {page === 'admin' && <AdminStudioPage />}
+        {page === 'admin' && (
+          <FluentSection accent="emerald" padding="py-8 sm:py-12 animateIn">
+            <AdminStudioPage />
+          </FluentSection>
+        )}
       </main>
 
       <div className="relative z-10">

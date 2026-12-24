@@ -81,16 +81,16 @@ export function Navbar() {
 
   const renderThemeIcon = () => {
     if (theme === 'dark') {
-      return <Moon className="h-4 w-4 text-[#00FF66] transition-transform duration-300 group-hover:rotate-12" />;
+      return <Moon className="h-4 w-4 text-[var(--ds-accent)] transition-transform duration-300 group-hover:rotate-12 drop-shadow-[0_0_8px_var(--ds-accent-glow)]" />;
     }
     if (theme === 'vignette') {
-      return <Sunrise className="h-4 w-4 text-amber-300 transition-transform duration-300 group-hover:scale-110" />;
+      return <Sunrise className="h-4 w-4 text-[var(--ds-accent)] transition-transform duration-300 group-hover:scale-110 drop-shadow-[0_0_8px_var(--ds-accent-glow)]" />;
     }
-    return <Sun className="h-4 w-4 text-amber-600 transition-transform duration-300 group-hover:rotate-45" />;
+    return <Sun className="h-4 w-4 text-[var(--ds-accent)] transition-transform duration-300 group-hover:rotate-45 drop-shadow-[0_0_8px_var(--ds-accent-glow)]" />;
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/80 dark:border-[#10B981]/20 bg-white/75 dark:bg-[#05070D]/74 backdrop-blur-xl transition-colors duration-300">
+    <header className="sticky top-0 z-40 border-b border-[var(--ds-glass-border)] bg-[var(--ds-glass-surface)] backdrop-blur-[var(--ds-glass-surface)] -webkit-backdrop-blur-[var(--ds-glass-surface)] transition-all duration-500 accent-glow">
       <div className="mx-auto flex h-14 md:h-16 max-w-6xl items-center justify-between gap-3 sm:gap-5 px-4 sm:px-6">
         {/* Zone 1: DIAS Foundation HD Crest & Wordmark */}
         <div className="flex items-center min-w-0 shrink-0">
@@ -116,15 +116,15 @@ export function Navbar() {
                 type="button"
                 aria-current={active ? 'page' : undefined}
                 onClick={() => handleNavigate(item.page)}
-                className={`relative whitespace-nowrap shrink-0 min-h-[36px] px-2 py-1 rounded-lg transition-colors duration-150 motion-quick ${
+                className={`relative whitespace-nowrap shrink-0 min-h-[36px] px-2 py-1 rounded-lg transition-all duration-300 motion-quick ${
                   active
-                    ? 'text-cyan-700 dark:text-[#00FF66] font-semibold bg-cyan-500/10 dark:bg-[#00FF66]/8'
-                    : 'hover:text-slate-950 dark:hover:text-[#E8ECF3] hover:bg-slate-900/5 dark:hover:bg-white/5'
+                    ? 'text-[var(--ds-accent)] font-semibold bg-[var(--ds-accent-surface)] accent-glow'
+                    : 'text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)] hover:bg-[var(--ds-bg-tertiary)]'
                 }`}
               >
                 {item.label}
                 {active && (
-                  <span className="absolute left-2 right-2 -bottom-0.5 h-0.5 rounded-full bg-cyan-500 dark:bg-[#00FF66] opacity-70" />
+                  <span className="absolute left-2 right-2 -bottom-0.5 h-0.5 rounded-full bg-[var(--ds-accent)] opacity-80 shadow-[0_0_12px_var(--ds-accent-glow)]" />
                 )}
               </button>
             );
@@ -165,22 +165,22 @@ export function Navbar() {
               onClick={handleThemeCycle}
               title={`${currentThemeTitle} — Click to switch to ${nextThemeLabel}`}
               aria-label={`${currentThemeTitle}. Switch display mode to ${nextThemeLabel}`}
-              className={`group relative inline-flex h-10 w-10 items-center justify-center rounded-xl border transition-all duration-300 shrink-0 ${
+              className={`group relative inline-flex h-10 w-10 items-center justify-center rounded-xl border transition-all duration-500 shrink-0 ${
                 theme === 'vignette'
-                  ? 'border-amber-400/75 bg-gradient-to-br from-amber-500/25 via-slate-900/90 to-emerald-500/20 shadow-[0_0_18px_-3px_rgba(245,158,11,0.55)]'
+                  ? 'border-[var(--ds-accent-glow)] bg-gradient-to-br from-[var(--ds-accent-surface)] via-[var(--ds-bg-secondary)] to-[var(--ds-bg-tertiary)] shadow-[0_0_20px_-4px_var(--ds-accent-glow)]'
                   : theme === 'dark'
-                  ? 'border-[#00FF66]/65 bg-[#06120B]/90 shadow-[0_0_16px_-3px_rgba(0,255,102,0.45)] hover:border-[#00FF66]'
-                  : 'border-amber-500/60 bg-gradient-to-br from-amber-50 via-white to-cyan-50 shadow-[0_0_14px_-3px_rgba(245,158,11,0.45)] hover:border-cyan-500'
+                  ? 'border-[var(--ds-accent-glow)] bg-[var(--ds-bg-secondary)] shadow-[0_0_20px_-4px_var(--ds-accent-glow)] hover:border-[var(--ds-accent)]'
+                  : 'border-[var(--ds-accent-glow)] bg-[var(--ds-bg-secondary)] shadow-[0_0_18px_-4px_var(--ds-accent-glow)] hover:border-[var(--ds-accent)]'
               }`}
             >
               <span
                 aria-hidden="true"
-                className={`pointer-events-none absolute -inset-0.5 rounded-xl border opacity-60 animate-pulse ${
+                className={`pointer-events-none absolute -inset-0.5 rounded-xl border opacity-50 animate-pulse ${
                   theme === 'vignette'
-                    ? 'border-amber-400/60'
+                    ? 'border-[var(--ds-accent-glow)]'
                     : theme === 'dark'
-                    ? 'border-[#00FF66]/55'
-                    : 'border-amber-400/55'
+                    ? 'border-[var(--ds-accent-glow)]'
+                    : 'border-[var(--ds-accent-glow)]'
                 }`}
               />
               {renderThemeIcon()}
@@ -191,7 +191,7 @@ export function Navbar() {
               <div
                 role="dialog"
                 aria-label="Display theme comfort suggestion"
-                className="absolute right-0 top-12 z-50 w-64 rounded-2xl glass-surface-elevated p-3.5 text-left shadow-xl border border-amber-500/40 dark:border-amber-400/35"
+                className="absolute right-0 top-12 z-50 w-64 rounded-3xl glass-surface-elevated p-4 text-left shadow-2xl border-[var(--ds-glass-border)] accent-glow"
               >
               <div className="flex items-start justify-between gap-2">
                 <p className="text-[11px] font-semibold text-slate-950 dark:text-amber-200 leading-normal">
@@ -218,10 +218,10 @@ export function Navbar() {
                   }}
                   title="Light"
                   aria-label="Choose Light display"
-                  className={`flex-1 inline-flex h-8 items-center justify-center rounded-lg border text-xs transition-colors ${
+                  className={`flex-1 inline-flex h-8 items-center justify-center rounded-xl border text-xs transition-all duration-300 ${
                     theme === 'light'
-                      ? 'border-amber-500 bg-amber-500/15 text-amber-800 dark:text-amber-200'
-                      : 'border-slate-200 dark:border-white/15 hover:bg-slate-100 dark:hover:bg-white/10'
+                      ? 'border-[var(--ds-accent-glow)] bg-[var(--ds-accent-surface)] text-[var(--ds-accent)] accent-glow'
+                      : 'border-[var(--ds-glass-border)] bg-[var(--ds-bg-tertiary)] text-[var(--ds-text-secondary)] hover:bg-[var(--ds-accent-surface)] hover:text-[var(--ds-accent)]'
                   }`}
                 >
                   <Sun className="h-3.5 w-3.5" />
@@ -234,10 +234,10 @@ export function Navbar() {
                   }}
                   title="Dark"
                   aria-label="Choose Dark display"
-                  className={`flex-1 inline-flex h-8 items-center justify-center rounded-lg border text-xs transition-colors ${
+                  className={`flex-1 inline-flex h-8 items-center justify-center rounded-xl border text-xs transition-all duration-300 ${
                     theme === 'dark'
-                      ? 'border-[#00FF66] bg-[#00FF66]/15 text-emerald-800 dark:text-[#00FF66]'
-                      : 'border-slate-200 dark:border-white/15 hover:bg-slate-100 dark:hover:bg-white/10'
+                      ? 'border-[var(--ds-accent-glow)] bg-[var(--ds-accent-surface)] text-[var(--ds-accent)] accent-glow'
+                      : 'border-[var(--ds-glass-border)] bg-[var(--ds-bg-tertiary)] text-[var(--ds-text-secondary)] hover:bg-[var(--ds-accent-surface)] hover:text-[var(--ds-accent)]'
                   }`}
                 >
                   <Moon className="h-3.5 w-3.5" />
@@ -250,10 +250,10 @@ export function Navbar() {
                   }}
                   title="Sunrise Vignette"
                   aria-label="Choose Sunrise Vignette display"
-                  className={`flex-1 inline-flex h-8 items-center justify-center rounded-lg border text-xs transition-colors ${
+                  className={`flex-1 inline-flex h-8 items-center justify-center rounded-xl border text-xs transition-all duration-300 ${
                     theme === 'vignette'
-                      ? 'border-amber-400 bg-amber-500/20 text-amber-700 dark:text-amber-300'
-                      : 'border-slate-200 dark:border-white/15 hover:bg-slate-100 dark:hover:bg-white/10'
+                      ? 'border-[var(--ds-accent-glow)] bg-[var(--ds-accent-surface)] text-[var(--ds-accent)] accent-glow'
+                      : 'border-[var(--ds-glass-border)] bg-[var(--ds-bg-tertiary)] text-[var(--ds-text-secondary)] hover:bg-[var(--ds-accent-surface)] hover:text-[var(--ds-accent)]'
                   }`}
                 >
                   <Sunrise className="h-3.5 w-3.5" />
@@ -267,10 +267,10 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => handleNavigate('admin')}
-              className={`hidden sm:inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 border ${
+              className={`hidden sm:inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition-all duration-300 whitespace-nowrap shrink-0 border ${
                 page === 'admin'
-                  ? 'border-[#00FF66] bg-[#00FF66] text-[#020503]'
-                  : 'border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:text-[#00FF66] hover:bg-emerald-500/20'
+                  ? 'border-[var(--ds-accent)] bg-[var(--ds-accent)] text-[#020503] accent-glow'
+                  : 'border-[var(--ds-accent-glow)] bg-[var(--ds-accent-surface)] text-[var(--ds-accent)] hover:bg-[var(--ds-accent)] hover:text-[#020503]'
               }`}
             >
               <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
@@ -286,10 +286,10 @@ export function Navbar() {
                 ? `Open Student Portal (${userDisplayLabel})`
                 : 'Open Student Portal'
             }
-            className={`hidden sm:inline-flex min-h-[40px] items-center justify-center gap-2 rounded-xl px-3.5 py-1.5 text-xs sm:text-sm font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 ${
+            className={`hidden sm:inline-flex min-h-[40px] items-center justify-center gap-2 rounded-xl px-3.5 py-1.5 text-xs sm:text-sm font-semibold transition-all duration-300 whitespace-nowrap shrink-0 border ${
               page === 'portal'
-                ? 'bg-[#00FF66] text-[#020503]'
-                : 'bg-cyan-600 hover:bg-cyan-500 dark:bg-cyan-500 dark:hover:bg-cyan-400 text-white dark:text-slate-950'
+                ? 'border-[var(--ds-accent)] bg-[var(--ds-accent)] text-[#020503] accent-glow'
+                : 'border-[var(--ds-accent-glow)] bg-[var(--ds-accent-surface)] text-[var(--ds-accent)] hover:bg-[var(--ds-accent)] hover:text-[#020503]'
             }`}
           >
             {user ? (
@@ -320,7 +320,7 @@ export function Navbar() {
 
       {/* Mobile navigation drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-slate-200/80 dark:border-[#10B981]/20 bg-white/90 dark:bg-[#05070D]/92 backdrop-blur-xl px-4 py-3">
+        <div className="lg:hidden border-t border-[var(--ds-glass-border)] bg-[var(--ds-glass-surface)] backdrop-blur-[var(--ds-glass-surface)] -webkit-backdrop-blur-[var(--ds-glass-surface)] px-4 py-3">
           <div className="mb-2 flex items-center justify-between px-3 py-1.5 text-[11px] text-slate-500 dark:text-[#9AA6B8]">
             <span>Design &amp; engineering</span>
             <JadaiStudiosMark variant="compact" />
@@ -356,8 +356,8 @@ export function Navbar() {
                   onClick={() => handleNavigate(item.page)}
                   className={`flex min-h-[44px] items-center rounded-lg px-3 text-left text-sm font-medium transition-colors ${
                     active
-                      ? 'bg-emerald-500/15 text-emerald-800 dark:text-[#00FF66] font-semibold'
-                      : 'text-slate-800 dark:text-[#E8ECF3] hover:bg-slate-200/60 dark:hover:bg-white/10'
+                      ? 'bg-[var(--ds-accent-surface)] text-[var(--ds-accent)] font-semibold'
+                      : 'text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)] hover:bg-[var(--ds-bg-tertiary)]'
                   }`}
                 >
                   {item.label}
@@ -368,10 +368,10 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() => handleNavigate('portal', 'knowledge')}
-                className={`flex min-h-[44px] items-center rounded-lg px-3 text-left text-sm font-medium transition-colors ${
+                className={`flex min-h-[44px] items-center rounded-lg px-3 text-left text-sm font-medium transition-all duration-300 ${
                   page === 'portal' && portalTab === 'knowledge'
-                    ? 'bg-emerald-500/15 text-emerald-800 dark:text-[#00FF66] font-semibold'
-                    : 'text-emerald-700 dark:text-emerald-300 hover:bg-slate-200/60 dark:hover:bg-white/10'
+                    ? 'bg-[var(--ds-accent-surface)] text-[var(--ds-accent)] font-semibold'
+                    : 'text-[var(--ds-text-secondary)] hover:text-[var(--ds-text-primary)] hover:bg-[var(--ds-bg-tertiary)]'
                 }`}
               >
                 Resources
@@ -381,7 +381,7 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() => handleNavigate('admin')}
-                className="mt-2 flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-4 py-2 text-sm font-semibold text-emerald-800 dark:text-[#00FF66]"
+                className="mt-2 flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[var(--ds-accent-glow)] bg-[var(--ds-accent-surface)] px-4 py-2 text-sm font-semibold text-[var(--ds-accent)] transition-all duration-300 hover:bg-[var(--ds-accent)] hover:text-[#020503]"
               >
                 <ShieldCheck className="h-4 w-4 shrink-0" />
                 <span>Admin Studio</span>
@@ -390,7 +390,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => handleNavigate('portal')}
-              className="mt-2 flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-cyan-600 dark:bg-cyan-500 px-4 py-2 text-sm font-semibold text-white dark:text-slate-950"
+              className="mt-2 flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[var(--ds-accent-glow)] bg-[var(--ds-accent-surface)] px-4 py-2 text-sm font-semibold text-[var(--ds-accent)] transition-all duration-300 hover:bg-[var(--ds-accent)] hover:text-[#020503]"
             >
               {user ? (
                 <UserAvatar
